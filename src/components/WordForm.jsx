@@ -1,0 +1,35 @@
+import { useState } from 'react'
+
+function WordForm({ onSubmit, error }) {
+  const [word, setWord] = useState('')
+
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    const wasAccepted = onSubmit(word)
+    if (wasAccepted) setWord('')
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="flex w-full max-w-sm flex-col gap-2">
+      <div className="flex gap-2">
+        <input
+          type="text"
+          value={word}
+          onChange={(event) => setWord(event.target.value)}
+          placeholder="Escribí una palabra"
+          autoFocus
+          className="flex-1 rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none"
+        />
+        <button
+          type="submit"
+          className="rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-700"
+        >
+          Enviar
+        </button>
+      </div>
+      {error && <p className="text-sm text-red-600">{error}</p>}
+    </form>
+  )
+}
+
+export default WordForm
