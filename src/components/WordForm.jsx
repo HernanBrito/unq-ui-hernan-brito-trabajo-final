@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-function WordForm({ onSubmit, error }) {
+function WordForm({ onSubmit, error, disabled = false }) {
   const [word, setWord] = useState('')
 
   const handleSubmit = (event) => {
@@ -18,11 +18,13 @@ function WordForm({ onSubmit, error }) {
           onChange={(event) => setWord(event.target.value)}
           placeholder="Escribí una palabra"
           autoFocus
-          className="flex-1 rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none"
+          disabled={disabled}
+          className="flex-1 rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none disabled:bg-slate-100"
         />
         <button
           type="submit"
-          className="rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-700"
+          disabled={disabled}
+          className="rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-400"
         >
           Enviar
         </button>
