@@ -1,11 +1,11 @@
 import { useState } from 'react'
 
-function WordForm({ onSubmit, error, disabled = false }) {
+function WordForm({ onSubmit, error, disabled = false, isValidating = false }) {
   const [word, setWord] = useState('')
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
-    const wasAccepted = onSubmit(word)
+    const wasAccepted = await onSubmit(word)
     if (wasAccepted) setWord('')
   }
 
@@ -23,10 +23,10 @@ function WordForm({ onSubmit, error, disabled = false }) {
         />
         <button
           type="submit"
-          disabled={disabled}
+          disabled={disabled || isValidating}
           className="rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-400"
         >
-          Enviar
+          {isValidating ? 'Validando...' : 'Enviar'}
         </button>
       </div>
       {error && <p className="text-sm text-red-600">{error}</p>}
