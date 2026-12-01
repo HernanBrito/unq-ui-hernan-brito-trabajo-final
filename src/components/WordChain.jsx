@@ -1,9 +1,7 @@
 function WordChain({ chain, nextLetter }) {
   if (chain.length === 0) {
     return (
-      <p className="text-sm text-slate-500">
-        Escribí una palabra para empezar la cadena.
-      </p>
+      <p className="text-sm text-ink/60">Escribí una palabra para empezar la cadena.</p>
     )
   }
 
@@ -12,12 +10,12 @@ function WordChain({ chain, nextLetter }) {
       <ol className="flex flex-wrap items-center justify-center gap-2">
         {chain.map((word, index) => (
           <li key={word} className="flex items-center gap-2">
-            {index > 0 && <span className="text-slate-400">→</span>}
+            {index > 0 && <span className="text-ink/40">→</span>}
             <span
-              className={`rounded-full px-3 py-1 text-sm font-semibold ${
+              className={`rounded-full border px-3 py-1 text-sm font-semibold ${
                 index === chain.length - 1
-                  ? 'bg-indigo-600 text-white'
-                  : 'bg-indigo-100 text-indigo-700'
+                  ? 'border-neon-cyan bg-neon-cyan text-night shadow-glow-cyan'
+                  : 'border-neon-cyan/40 text-neon-cyan'
               }`}
             >
               {word}
@@ -26,9 +24,11 @@ function WordChain({ chain, nextLetter }) {
         ))}
       </ol>
       {nextLetter && (
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-ink/70">
           La próxima palabra empieza con:{' '}
-          <span className="text-lg font-bold text-indigo-600">{nextLetter}</span>
+          <span className="text-glow font-display text-xl font-bold text-neon-pink">
+            {nextLetter}
+          </span>
         </p>
       )}
     </section>

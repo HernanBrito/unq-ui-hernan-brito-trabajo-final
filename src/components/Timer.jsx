@@ -4,12 +4,16 @@ function Timer({ secondsLeft }) {
   const isWarning = secondsLeft <= WARNING_SECONDS
 
   return (
-    <p className="text-xl font-semibold text-slate-700">
-      Tiempo:{' '}
-      <span className={isWarning ? 'text-red-600' : 'text-indigo-600'}>
-        {secondsLeft}s
+    <div className="flex flex-col items-center">
+      <span className="text-xs uppercase tracking-[0.3em] text-ink/60">Tiempo</span>
+      <span
+        className={`text-glow font-display text-4xl font-bold ${
+          isWarning ? 'animate-pulse text-danger' : 'text-neon-violet'
+        }`}
+      >
+        {secondsLeft}
       </span>
-    </p>
+    </div>
   )
 }
 

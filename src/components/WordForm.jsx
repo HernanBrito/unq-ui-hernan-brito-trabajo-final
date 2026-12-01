@@ -19,17 +19,17 @@ function WordForm({ onSubmit, error, disabled = false, isValidating = false }) {
           placeholder="Escribí una palabra"
           autoFocus
           disabled={disabled}
-          className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none disabled:bg-slate-100 disabled:text-slate-500"
+          className="min-w-0 flex-1 rounded-lg border border-neon-cyan/50 bg-night-soft px-3 py-2 text-ink placeholder:text-ink/40 focus:border-neon-cyan focus:shadow-glow-cyan focus:outline-none disabled:opacity-50"
         />
         <button
           type="submit"
           disabled={disabled || isValidating}
-          className="rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-400"
+          className="rounded-lg border border-neon-pink px-4 py-2 font-display text-sm font-bold text-neon-pink shadow-glow-pink transition-colors hover:bg-neon-pink hover:text-night disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isValidating ? 'Validando...' : 'Enviar'}
         </button>
       </div>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-danger">{error}</p>}
     </form>
   )
 }

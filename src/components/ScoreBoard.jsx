@@ -1,8 +1,11 @@
 function ScoreBoard({ score }) {
   return (
-    <p className="text-xl font-semibold text-slate-700">
-      Puntaje: <span className="text-indigo-600">{score}</span>
-    </p>
+    <div className="flex flex-col items-center">
+      <span className="text-xs uppercase tracking-[0.3em] text-ink/60">Puntaje</span>
+      <span className="text-glow font-display text-4xl font-bold text-neon-cyan">
+        {score}
+      </span>
+    </div>
   )
 }
 
