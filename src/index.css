@@ -1,23 +1,63 @@
 @import "tailwindcss";
 
+/* Paleta y efectos del juego: cambiando estos valores cambia todo el estilo */
 @theme {
-  --color-night: #0b1026;
-  --color-night-soft: #1b1f5c;
-  --color-neon-cyan: #00e5ff;
+  --color-night: #0a0a1f;
+  --color-night-soft: #14143a;
+  --color-neon-cyan: #00f0ff;
   --color-neon-pink: #ff2bd6;
-  --color-ink: #f6f7ff;
+  --color-neon-violet: #9d7bff;
+  --color-gold: #ffc83d;
+  --color-danger: #ff5c7a;
+  --color-ink: #eef0ff;
 
-  --font-display: "Orbitron", sans-serif;
+  --font-display: "Orbitron", ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-glow-cyan: 0 0 8px #00e5ff, 0 0 24px #00e5ff66;
-  --shadow-glow-pink: 0 0 8px #ff2bd6, 0 0 24px #ff2bd666;
+  --shadow-glow-cyan: 0 0 6px #00f0ff99, 0 0 22px #00f0ff55;
+  --shadow-glow-pink: 0 0 6px #ff2bd699, 0 0 22px #ff2bd655;
+  --shadow-glow-gold: 0 0 6px #ffc83dcc, 0 0 22px #ffc83d66;
 }
 
 body {
-  background-color: var(--color-night);
+  min-height: 100vh;
   color: var(--color-ink);
+  background-color: var(--color-night);
+  background-image:
+    radial-gradient(ellipse at top, #2a1b6e66, transparent 60%),
+    linear-gradient(#00f0ff12 1px, transparent 1px),
+    linear-gradient(90deg, #00f0ff12 1px, transparent 1px);
+  background-size: auto, 44px 44px, 44px 44px;
+  background-attachment: fixed;
 }
 
 .text-glow {
-  text-shadow: 0 0 10px currentColor;
+  text-shadow: 0 0 12px currentColor;
+}
+
+/* Easter egg: abecedario completo */
+.easter-egg {
+  background: linear-gradient(
+    90deg,
+    var(--color-neon-cyan),
+    var(--color-neon-pink),
+    var(--color-gold),
+    var(--color-neon-cyan)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: easter-egg-sweep 2.5s linear infinite;
+}
+
+@keyframes easter-egg-sweep {
+  to {
+    background-position: 200% center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .easter-egg {
+    animation: none;
+  }
 }
