@@ -13,5 +13,5 @@ export const ERROR_MESSAGES = {
   [WORD_ERRORS.ALREADY_USED]: 'La palabra ya fue utilizada.',
   [WORD_ERRORS.BROKEN_CHAIN]: 'La palabra no respeta la regla de encadenamiento.',
   [WORD_ERRORS.NOT_FOUND]: 'La palabra no existe.',
-  [WORD_ERRORS.NETWORK]: 'No pudimos validar la palabra. Revisá tu conexión e intentá de nuevo.',
+  [WORD_ERRORS.NETWORK]: 'No pudimos validar la palabra. Probá de nuevo en unos segundos.',
 }
