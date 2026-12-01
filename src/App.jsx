@@ -1,14 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
+import GameOver from './components/GameOver'
 import Leaderboard from './components/Leaderboard'
 import ScoreBoard from './components/ScoreBoard'
 import Timer from './components/Timer'
+import WordChain from './components/WordChain'
 import WordForm from './components/WordForm'
 import { TURN_SECONDS } from './constants/gameConfig'
 import { ERROR_MESSAGES, WORD_ERRORS } from './constants/messages'
 import { useLeaderboard } from './hooks/useLeaderboard'
 import { useTimer } from './hooks/useTimer'
 import { wordExists } from './services/wordService'
-import { getLocalWordError, getTotalScore, normalizeWord } from './utils/wordRules'
+import {
+  getLastLetter,
+  getLocalWordError,
+  getTotalScore,
+  normalizeWord,
+  removeAccents,
+} from './utils/wordRules'
 
 function App() {
   const [chain, setChain] = useState([])
@@ -89,10 +97,16 @@ function App() {
     reset()
   }
 
+  const score = getTotalScore(chain)
+  const nextLetter =
+    chain.length > 0 && !isExpired
+      ? removeAccents(getLastLetter(chain[chain.length - 1])).toUpperCase()
+      : null
+
   return (
     <main className="flex min-h-screen flex-col items-center gap-6 bg-slate-50 p-8">
       <h1 className="text-3xl font-bold text-indigo-600">EN-CADENAS</h1>
-      <ScoreBoard score={getTotalScore(chain)} />
+      <ScoreBoard score={score} />
       <Timer secondsLeft={secondsLeft} />
       <WordForm
         key={gameId}
@@ -101,22 +115,14 @@ function App() {
         disabled={isExpired}
         isValidating={isValidating}
       />
+      <WordChain chain={chain} nextLetter={nextLetter} />
       {debugInfo && (
         <p className="max-w-sm break-words text-xs text-slate-500">
           Detalle técnico: {debugInfo}
         </p>
       )}
       {isExpired && (
-        <div className="flex flex-col items-center gap-3">
-          <p className="font-semibold text-red-600">¡Se acabó el tiempo!</p>
-          <button
-            type="button"
-            onClick={handlePlayAgain}
-            className="rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-700"
-          >
-            Jugar otra vez
-          </button>
-        </div>
+        <GameOver words={chain.length} score={score} onPlayAgain={handlePlayAgain} />
       )}
       <Leaderboard scores={scores} />
     </main>
