@@ -19,7 +19,7 @@ function WordForm({ onSubmit, error, disabled = false, isValidating = false }) {
           placeholder="Escribí una palabra"
           autoFocus
           disabled={disabled}
-          className="flex-1 rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none disabled:bg-slate-100"
+          className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none disabled:bg-slate-100 disabled:text-slate-500"
         />
         <button
           type="submit"
