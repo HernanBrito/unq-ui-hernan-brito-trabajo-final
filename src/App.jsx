@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import AlphabetGrid from './components/AlphabetGrid'
 import GameOver from './components/GameOver'
 import Leaderboard from './components/Leaderboard'
 import ScoreBoard from './components/ScoreBoard'
@@ -14,6 +15,8 @@ import {
   getLastLetter,
   getLocalWordError,
   getTotalScore,
+  getUsedInitials,
+  isAlphabetComplete,
   normalizeWord,
   removeAccents,
 } from './utils/wordRules'
@@ -92,16 +95,21 @@ function App() {
   }
 
   const score = getTotalScore(chain)
+  const usedLetters = getUsedInitials(chain)
   const nextLetter =
     chain.length > 0 && !isExpired
       ? removeAccents(getLastLetter(chain[chain.length - 1])).toUpperCase()
       : null
 
   return (
-    <main className="flex min-h-screen flex-col items-center gap-6 bg-slate-50 p-8">
-      <h1 className="text-3xl font-bold text-indigo-600">EN-CADENAS</h1>
-      <ScoreBoard score={score} />
-      <Timer secondsLeft={secondsLeft} />
+    <main className="flex min-h-screen flex-col items-center gap-6 p-6">
+      <h1 className="text-glow font-display text-3xl font-black tracking-widest text-neon-pink sm:text-4xl">
+        EN-CADENAS
+      </h1>
+      <div className="flex gap-12">
+        <ScoreBoard score={score} />
+        <Timer secondsLeft={secondsLeft} />
+      </div>
       <WordForm
         key={gameId}
         onSubmit={handleSubmit}
@@ -109,6 +117,7 @@ function App() {
         disabled={isExpired}
         isValidating={isValidating}
       />
+      <AlphabetGrid usedLetters={usedLetters} isComplete={isAlphabetComplete(usedLetters)} />
       <WordChain chain={chain} nextLetter={nextLetter} />
       {isExpired && (
         <GameOver words={chain.length} score={score} onPlayAgain={handlePlayAgain} />

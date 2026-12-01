@@ -1,3 +1,4 @@
+import { ALPHABET, GOLD_LETTER } from '../constants/alphabet.js'
 import { WORD_ERRORS } from '../constants/messages.js'
 
 const ONLY_LETTERS = /^[a-záéíóúüñ]+$/
@@ -38,3 +39,10 @@ export const getLocalWordError = (word, chain) => {
   if (!respectsChain(word, chain)) return WORD_ERRORS.BROKEN_CHAIN
   return null
 }
+
+// Iniciales (en mayúscula y sin tilde) de las palabras de la cadena.
+export const getUsedInitials = (chain) =>
+  new Set(chain.map((word) => removeAccents(getFirstLetter(word)).toUpperCase()))
+
+export const isAlphabetComplete = (usedInitials) =>
+  ALPHABET.every((letter) => letter === GOLD_LETTER || usedInitials.has(letter))
