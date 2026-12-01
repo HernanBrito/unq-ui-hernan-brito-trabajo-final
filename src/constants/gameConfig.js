@@ -1,4 +1,4 @@
-const API_URL = import.meta.env?.VITE_API_URL ?? 'https://word-api-hmlg.vercel.app'
+const API_URL = import.meta.env.VITE_API_URL
 export const VALIDATE_ENDPOINT = `${API_URL}/api/validate`
 
 export const TURN_SECONDS = 15
