@@ -57,7 +57,132 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .easter-egg {
+  .easter-egg,
+  .light-trail,
+  .title-glitch,
+  .title-glitch::before,
+  .title-glitch::after {
     animation: none;
+  }
+}
+
+/* Estela de luz estilo Tron cruzando la pantalla */
+.light-trail {
+  position: fixed;
+  top: 42%;
+  left: 0;
+  z-index: 50;
+  height: 4px;
+  width: 45vw;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-neon-cyan) 45%,
+    #ffffff 85%,
+    var(--color-gold) 100%
+  );
+  box-shadow:
+    0 0 12px var(--color-neon-cyan),
+    0 0 28px var(--color-neon-cyan),
+    0 0 48px var(--color-neon-pink);
+  animation: light-trail-sweep 2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes light-trail-sweep {
+  0% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(110vw);
+    opacity: 0;
+  }
+}
+
+/* Título dorado con efecto glitch cian/magenta */
+.title-glitch {
+  position: relative;
+  color: var(--color-gold);
+  text-shadow:
+    0 0 10px var(--color-gold),
+    0 0 24px #ffc83d88;
+  animation: glitch-shake 0.22s infinite alternate;
+}
+
+.title-glitch::before,
+.title-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.title-glitch::before {
+  color: var(--color-neon-cyan);
+  text-shadow: 0 0 8px var(--color-neon-cyan);
+  clip-path: inset(0 0 52% 0);
+  animation: glitch-slice-cyan 0.28s steps(2, end) infinite alternate;
+}
+
+.title-glitch::after {
+  color: var(--color-neon-pink);
+  text-shadow: 0 0 8px var(--color-neon-pink);
+  clip-path: inset(52% 0 0 0);
+  animation: glitch-slice-magenta 0.24s steps(2, end) infinite alternate;
+}
+
+@keyframes glitch-shake {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-1px, 1px);
+  }
+  50% {
+    transform: translate(2px, -1px);
+  }
+  75% {
+    transform: translate(-2px, 0);
+  }
+  100% {
+    transform: translate(1px, 1px);
+  }
+}
+
+@keyframes glitch-slice-cyan {
+  0% {
+    transform: translate(-3px, -1px);
+    clip-path: inset(8% 0 62% 0);
+  }
+  50% {
+    transform: translate(3px, 1px);
+    clip-path: inset(32% 0 38% 0);
+  }
+  100% {
+    transform: translate(-2px, 0);
+    clip-path: inset(15% 0 55% 0);
+  }
+}
+
+@keyframes glitch-slice-magenta {
+  0% {
+    transform: translate(3px, 1px);
+    clip-path: inset(58% 0 12% 0);
+  }
+  50% {
+    transform: translate(-3px, -1px);
+    clip-path: inset(44% 0 28% 0);
+  }
+  100% {
+    transform: translate(2px, 0);
+    clip-path: inset(66% 0 6% 0);
   }
 }

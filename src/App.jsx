@@ -11,6 +11,7 @@ import { ERROR_MESSAGES, WORD_ERRORS } from './constants/messages'
 import { useLeaderboard } from './hooks/useLeaderboard'
 import { useTimer } from './hooks/useTimer'
 import { wordExists } from './services/wordService'
+import { playNeonArpeggio, stopNeonArpeggio } from './utils/sound'
 import {
   getLastLetter,
   getLocalWordError,
@@ -25,6 +26,7 @@ function App() {
   const [chain, setChain] = useState([])
   const [error, setError] = useState(null)
   const [isValidating, setIsValidating] = useState(false)
+  const [isEasterEggActive, setIsEasterEggActive] = useState(false)
   const [gameId, setGameId] = useState(0)
   const { secondsLeft, isExpired, restart, reset } = useTimer(TURN_SECONDS)
   const { scores, addScore } = useLeaderboard()
@@ -35,6 +37,14 @@ function App() {
   // Identifica la partida en curso: si el jugador reinicia mientras hay una consulta
   // pendiente, su respuesta pertenece a la partida anterior y se descarta.
   const gameIdRef = useRef(0)
+  const easterEggTimerRef = useRef(null)
+
+  useEffect(() => {
+    return () => {
+      clearTimeout(easterEggTimerRef.current)
+      stopNeonArpeggio()
+    }
+  }, [])
 
   useEffect(() => {
     isExpiredRef.current = isExpired
@@ -42,7 +52,12 @@ function App() {
 
   useEffect(() => {
     if (isExpired) {
-      addScore({ score: getTotalScore(chain), words: chain.length, date: Date.now() })
+      addScore({
+        score: getTotalScore(chain),
+        words: chain.length,
+        date: Date.now(),
+        isLegend: isEasterEggUnlocked(getUsedInitials(chain)),
+      })
     }
   }, [isExpired, chain, addScore])
 
@@ -73,8 +88,22 @@ function App() {
         return false
       }
 
-      setChain((currentChain) => [...currentChain, word])
+      const nextChain = [...chain, word]
+      const unlockedNow =
+        !isEasterEggUnlocked(getUsedInitials(chain)) &&
+        isEasterEggUnlocked(getUsedInitials(nextChain))
+
+      setChain(nextChain)
       restart()
+
+      if (unlockedNow) {
+        playNeonArpeggio()
+        clearTimeout(easterEggTimerRef.current)
+        setIsEasterEggActive(true)
+        easterEggTimerRef.current = setTimeout(() => {
+          setIsEasterEggActive(false)
+        }, 7000)
+      }
       return true
     } catch (apiError) {
       console.error('Error al validar la palabra:', apiError)
@@ -86,11 +115,14 @@ function App() {
   }
 
   const handlePlayAgain = () => {
+    clearTimeout(easterEggTimerRef.current)
+    stopNeonArpeggio()
     gameIdRef.current += 1
     setGameId(gameIdRef.current)
     setChain([])
     setError(null)
     setIsValidating(false)
+    setIsEasterEggActive(false)
     reset()
   }
 
@@ -101,10 +133,17 @@ function App() {
       ? removeAccents(getLastLetter(chain[chain.length - 1])).toUpperCase()
       : null
 
+  const titleText = isEasterEggActive ? '¡MITAD DEL ABECEDARIO COMPLETADO! ¡SOS LA MAQUINA!' : 'EN-CADENAS'
+
   return (
     <main className="flex min-h-screen flex-col items-center gap-6 p-6">
-      <h1 className="text-glow font-display text-3xl font-black tracking-widest text-neon-pink sm:text-4xl">
-        EN-CADENAS
+      {isEasterEggActive && <div className="light-trail" aria-hidden="true" />}
+      <h1
+        data-text={titleText}
+        className={`text-center font-display text-3xl font-black tracking-widest sm:text-4xl ${isEasterEggActive ? 'title-glitch' : 'text-glow text-neon-pink'
+          }`}
+      >
+        {titleText}
       </h1>
       <div className="flex gap-12">
         <ScoreBoard score={score} />
@@ -117,11 +156,11 @@ function App() {
         disabled={isExpired}
         isValidating={isValidating}
       />
-      <AlphabetGrid usedLetters={usedLetters} showEasterEgg={isEasterEggUnlocked(usedLetters)} />
-      <WordChain chain={chain} nextLetter={nextLetter} />
       {isExpired && (
         <GameOver words={chain.length} score={score} onPlayAgain={handlePlayAgain} />
       )}
+      <AlphabetGrid usedLetters={usedLetters} showEasterEgg={isEasterEggUnlocked(usedLetters)} />
+      <WordChain chain={chain} nextLetter={nextLetter} />
       <Leaderboard scores={scores} />
     </main>
   )

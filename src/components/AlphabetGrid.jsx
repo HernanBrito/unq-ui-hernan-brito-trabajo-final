@@ -25,8 +25,8 @@ function AlphabetGrid({ usedLetters, showEasterEgg }) {
         })}
       </ul>
       {showEasterEgg && (
-        <p className="easter-egg font-display text-lg font-black tracking-wider">
-          ¡MITAD DEL ABECEDARIO! LEYENDA DE LA RUTA NEÓN
+        <p className="easter-egg text-center font-display text-lg font-black tracking-wider">
+          ¡MITAD DEL ABECEDARIO COMPLETADO! ¡VOS SOS LA VERDADERA LEYENDA!
         </p>
       )}
     </section>
