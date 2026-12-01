@@ -6,7 +6,7 @@ const STYLES = {
   pending: 'border-white/10 text-ink/30',
 }
 
-function AlphabetGrid({ usedLetters, isComplete }) {
+function AlphabetGrid({ usedLetters, showEasterEgg }) {
   return (
     <section className="flex w-full max-w-sm flex-col items-center gap-3">
       <ul className="grid w-full grid-cols-9 gap-1.5" aria-label="Iniciales utilizadas">
@@ -24,9 +24,9 @@ function AlphabetGrid({ usedLetters, isComplete }) {
           )
         })}
       </ul>
-      {isComplete && (
+      {showEasterEgg && (
         <p className="easter-egg font-display text-lg font-black tracking-wider">
-          ¡ABECEDARIO COMPLETO! LEYENDA DE LA RUTA NEÓN
+          ¡MITAD DEL ABECEDARIO! LEYENDA DE LA RUTA NEÓN
         </p>
       )}
     </section>

@@ -16,7 +16,7 @@ import {
   getLocalWordError,
   getTotalScore,
   getUsedInitials,
-  isAlphabetComplete,
+  isEasterEggUnlocked,
   normalizeWord,
   removeAccents,
 } from './utils/wordRules'
@@ -117,7 +117,7 @@ function App() {
         disabled={isExpired}
         isValidating={isValidating}
       />
-      <AlphabetGrid usedLetters={usedLetters} isComplete={isAlphabetComplete(usedLetters)} />
+      <AlphabetGrid usedLetters={usedLetters} showEasterEgg={isEasterEggUnlocked(usedLetters)} />
       <WordChain chain={chain} nextLetter={nextLetter} />
       {isExpired && (
         <GameOver words={chain.length} score={score} onPlayAgain={handlePlayAgain} />

@@ -1,4 +1,4 @@
-import { ALPHABET, GOLD_LETTER } from '../constants/alphabet.js'
+import { ALPHABET, EASTER_EGG_MIN_LETTERS, GOLD_LETTER } from '../constants/alphabet.js'
 import { WORD_ERRORS } from '../constants/messages.js'
 
 const ONLY_LETTERS = /^[a-záéíóúüñ]+$/
@@ -44,5 +44,9 @@ export const getLocalWordError = (word, chain) => {
 export const getUsedInitials = (chain) =>
   new Set(chain.map((word) => removeAccents(getFirstLetter(word)).toUpperCase()))
 
-export const isAlphabetComplete = (usedInitials) =>
-  ALPHABET.every((letter) => letter === GOLD_LETTER || usedInitials.has(letter))
+// Letras del abecedario ya usadas como inicial (la Ñ no cuenta: viene de regalo).
+export const countCompletedLetters = (usedInitials) =>
+  ALPHABET.filter((letter) => letter !== GOLD_LETTER && usedInitials.has(letter)).length
+
+export const isEasterEggUnlocked = (usedInitials) =>
+  countCompletedLetters(usedInitials) >= EASTER_EGG_MIN_LETTERS
