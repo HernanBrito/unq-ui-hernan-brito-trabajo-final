@@ -22,7 +22,6 @@ function App() {
   const [chain, setChain] = useState([])
   const [error, setError] = useState(null)
   const [isValidating, setIsValidating] = useState(false)
-  const [debugInfo, setDebugInfo] = useState('')
   const [gameId, setGameId] = useState(0)
   const { secondsLeft, isExpired, restart, reset } = useTimer(TURN_SECONDS)
   const { scores, addScore } = useLeaderboard()
@@ -59,7 +58,6 @@ function App() {
     const isOutdated = () => isExpiredRef.current || gameIdRef.current !== currentGame
 
     setError(null)
-    setDebugInfo('')
     setIsValidating(true)
 
     try {
@@ -77,10 +75,7 @@ function App() {
       return true
     } catch (apiError) {
       console.error('Error al validar la palabra:', apiError)
-      if (!isOutdated()) {
-        setDebugInfo(`${apiError.name}: ${apiError.message}`)
-        setError(WORD_ERRORS.NETWORK)
-      }
+      if (!isOutdated()) setError(WORD_ERRORS.NETWORK)
       return false
     } finally {
       if (gameIdRef.current === currentGame) setIsValidating(false)
@@ -92,7 +87,6 @@ function App() {
     setGameId(gameIdRef.current)
     setChain([])
     setError(null)
-    setDebugInfo('')
     setIsValidating(false)
     reset()
   }
@@ -116,11 +110,6 @@ function App() {
         isValidating={isValidating}
       />
       <WordChain chain={chain} nextLetter={nextLetter} />
-      {debugInfo && (
-        <p className="max-w-sm break-words text-xs text-slate-500">
-          Detalle técnico: {debugInfo}
-        </p>
-      )}
       {isExpired && (
         <GameOver words={chain.length} score={score} onPlayAgain={handlePlayAgain} />
       )}
