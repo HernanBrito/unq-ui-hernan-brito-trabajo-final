@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+@theme {
+  --color-night: #0b1026;
+  --color-night-soft: #1b1f5c;
+  --color-neon-cyan: #00e5ff;
+  --color-neon-pink: #ff2bd6;
+  --color-ink: #f6f7ff;
+
+  --font-display: "Orbitron", sans-serif;
+
+  --shadow-glow-cyan: 0 0 8px #00e5ff, 0 0 24px #00e5ff66;
+  --shadow-glow-pink: 0 0 8px #ff2bd6, 0 0 24px #ff2bd666;
+}
+
+body {
+  background-color: var(--color-night);
+  color: var(--color-ink);
+}
+
+.text-glow {
+  text-shadow: 0 0 10px currentColor;
+}
