@@ -1,13 +1,26 @@
 Guia para recorrer todas las funcionalidades del juego y poder ejecutarlo.
-
+ 
 1) clonar el repo de github: git clone https://github.com/HernanBrito/unq-ui-hernan-brito-trabajo-final.git
-
 2) Una vez dentro de la carpeta raiz del proyecto ejecutamos `npm install`
+3) Una vez instaladas las dependencias, creamos nuestro archivo `.env` a partir del ejemplo que viene en el repo:
+```
+cp .env.example .env
 
-3) Una vez instaladas las dependencias creamos nuestro archivo .env que apuntara a la api que nos brinda la catedra:
-`VITE_API_URL=https://word-api-pied.vercel.app` (el archivo .env debe estár en la raiz del proyecto)
+```
+ 
+(en Windows: `copy .env.example .env`). El archivo `.env` debe estar en la raíz del proyecto y define dos variables, **ambas obligatorias**:
+ 
+```
+PORT=5173 (o el que quieras)
+VITE_API_URL=https://word-api-pied.vercel.app
 
-4) Una vez creado el archivo .env con la api ejecutamos `npm run dev`, el cual nos va a levantar la web en `http://localhost:5173`.
+```
+ 
+- `PORT`: puerto en el que va a correr la aplicación. Podés cambiarlo por el que quieras (por ejemplo `PORT=3000`).
+- `VITE_API_URL`: URL de la API que nos brinda la cátedra.
+Si falta alguna de las dos, la aplicación no levanta y muestra un mensaje indicando cuál falta. Si el puerto elegido ya está ocupado, también falla en lugar de usar otro.
+ 
+4) Una vez creado el archivo `.env` ejecutamos `npm run dev`, el cual nos va a levantar la web en `http://localhost:<PORT>` (con el valor por defecto: `http://localhost:5173`).
 
 ## Caso de prueba
 ### 1. Cadena y puntaje
